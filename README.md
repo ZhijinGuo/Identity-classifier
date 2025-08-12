@@ -72,12 +72,13 @@ classifier.save_results("results/output.csv")
 
 ## Output Format
 
-Results are saved in the `results/` directory as CSV files with `|` separator containing:
+Results are saved in the `results/` directory as CSV files containing:
 - `User_ID` - User identifier from filtered list
 - `Username` - User's screen name  
-- `Post_Text` - Original post content
-- `Applied_Labels` - Comma-separated list of assigned categories
-- `Justification` - Brief explanation of why each label was applied
+- `User_Posts` - Combined user posts
+- `Predicted_Labels` - Comma-separated list of assigned categories
+- `Manual_Labels` - Ground truth labels for validation
+- `Reasoning` - Brief explanation of why each label was applied
 
 Output files:
 - `results/classification_results.csv` - Main classification results
