@@ -1,0 +1,46 @@
+Multilabel Classification Workflow for User Occupations & Social Groups
+Goal: Classify users into multiple occupation or social group categories (e.g., doctor, parent, teacher) based on the language used in their posts. Use both predefined labels and identify new labels not already provided.
+
+1. Prepare & Filter User Data
+	•	Input Files:
+	•	user_descriptions_with_preds.csv → Contains user IDs/names and classifications based on bios (some are missing or noisy).
+	•	tweets_data_original_copy.xlsx → Contains all posts from users.
+	•	New_Label_Mapping0226.xlsx → Contains predefined occupation and social group labels.
+	•	NEW_Coded_Bios_and_Labels0229.xlsx → Contains 2000 manually coded bios for validation.
+	•	Steps:
+	•	Extract user IDs/names from user_descriptions_with_preds.csv.
+	•	Filter tweets_data_original_copy.xlsx to keep only posts from those extracted user IDs/names.
+
+2. Classification Process
+You (or the AI tool) will:
+	•	Act like a human coder applying qualitative coding.
+	•	For each post:
+	•	Review the list of predefined labels from New_Label_Mapping0226.xlsx.
+	•	Apply all relevant labels that match the language in the post.
+	•	If multiple labels fit, list them comma-separated.
+	•	If none apply, propose a new label that fits better.
+	•	Ensure classification is multilabel — a user may have multiple roles (e.g., “teacher, parent”).
+
+3. Output Format
+Return results as a CSV table with the following columns, using | as the separator:
+User_ID
+Post_Text
+Applied_Labels
+Justification
+	•	User_ID → from the filtered list.
+	•	Post_Text → the original post.
+	•	Applied_Labels → comma-separated list of assigned categories (from mapping file or newly created).
+	•	Justification → brief explanation of why each label was applied.
+
+4. Validation
+	•	Use NEW_Coded_Bios_and_Labels0229.xlsx to:
+	•	Compare your classifications against the original manually assigned labels (at least for the labels present in that file).
+	•	Check for consistency and accuracy.
+	•	Adjust the classification process if mismatches are frequent.
+
+5. Summary of Rules for Labeling
+	•	Apply all matching labels — do not choose just one.
+	•	Be explicit in justification — show how the text implies the label.
+	•	Propose new categories when necessary (e.g., a group not in New_Label_Mapping0226.xlsx but clearly indicated by the language).
+	•	Keep language-based reasoning central — do not rely on external facts about the user.
+
