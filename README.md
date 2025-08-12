@@ -18,10 +18,12 @@ The system performs qualitative coding to classify users into multiple occupatio
 ## Data Files Required
 
 The system expects these files in the `data/` directory:
-- `user_descriptions_with_preds.xlsx` - User IDs/names and bio-based classifications
-- `tweets_data_original_copy.xlsx` - All posts from users  
-- `New_Label_Mapping0226.xlsx` - Predefined occupation and social group labels
-- `NEW_Coded_Bios_and_Labels0229.xlsx` - 2000 manually coded bios for validation
+- `user_descriptions_with_preds.xlsx` - User IDs/names and bio-based classifications *(not included - too large)*
+- `tweets_data_original_copy.xlsx` - All posts from users *(not included - too large)*
+- `New_Label_Mapping0226.xlsx` - Predefined occupation and social group labels ✅
+- `NEW_Coded_Bios_and_Labels0229.xlsx` - 2000 manually coded bios for validation ✅
+
+**Note**: The two large data files (>100MB) are excluded due to GitHub size limits. You'll need to provide your own tweet and user data files in the same format.
 
 ## Setup
 
