@@ -9,6 +9,10 @@ __pycache__/
 # Output files
 results/
 
+# Large data files (>100MB)
+data/tweets_data_original_copy.xlsx
+data/user_descriptions_with_preds.xlsx
+
 # Jupyter Notebook
 .ipynb_checkpoints
 
